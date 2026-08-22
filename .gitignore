@@ -1,0 +1,41 @@
+# --- OpenTofu / Terraform state -------------------------------------------
+*.tfstate
+*.tfstate.*
+.terraform/
+.terraform.lock.hcl.bak
+crash.log
+crash.*.log
+
+# --- Variable files with real values --------------------------------------
+# Only *.example files are tracked. Real IPs, project IDs and account
+# numbers never enter this repository.
+*.tfvars
+*.auto.tfvars
+*.tfvars.json
+!*.tfvars.example
+!*.auto.tfvars.example
+
+# --- Backend config with the real bucket name -----------------------------
+backend.hcl
+!backend.hcl.example
+
+# --- Credentials ----------------------------------------------------------
+*.secret.yaml
+*.dec.yaml
+*-key.json
+*.pem
+*.ppk
+.env
+clouds.yaml
+
+# --- Plan artefacts -------------------------------------------------------
+*.tfplan
+*.tfplan.json
+plan.out
+
+# --- Editors / OS ---------------------------------------------------------
+.idea/
+.vscode/
+*.swp
+Thumbs.db
+desktop.ini

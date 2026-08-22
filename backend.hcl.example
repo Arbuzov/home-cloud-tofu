@@ -1,0 +1,6 @@
+# Copy to backend.hcl (gitignored) and pass it at init time:
+#
+#   tofu init -backend-config=../../backend.hcl
+#
+# The bucket name is kept out of git along with every other live identifier.
+bucket = "my-tofu-state-bucket"

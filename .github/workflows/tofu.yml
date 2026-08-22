@@ -1,0 +1,52 @@
+name: tofu
+
+on:
+  push:
+    branches: [master, main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+
+    strategy:
+      fail-fast: false
+      matrix:
+        stack: [dns, vpn-cascade]
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: opentofu/setup-opentofu@v1
+        with:
+          tofu_version: 1.10.0
+
+      - name: fmt
+        run: tofu fmt -check -recursive
+
+      # No credentials in CI, so the backend is skipped. -backend=false still
+      # downloads providers and populates modules, which is all validate needs.
+      - name: init
+        working-directory: stacks/${{ matrix.stack }}
+        run: tofu init -backend=false
+
+      - name: validate
+        working-directory: stacks/${{ matrix.stack }}
+        run: tofu validate
+
+  scan:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: trivy config scan
+        uses: aquasecurity/trivy-action@v0.36.0
+        with:
+          scan-type: config
+          scan-ref: .
+          exit-code: "1"
+          severity: HIGH,CRITICAL

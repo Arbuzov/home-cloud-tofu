@@ -1,0 +1,13 @@
+# Copy to prod.auto.tfvars (gitignored) and fill in the real zone names.
+
+aws_region = "us-east-2"
+
+zones = {
+  main = {
+    name    = "example.com"
+    comment = "Primary personal domain"
+  }
+  # lab = {
+  #   name = "lab.example.com"
+  # }
+}

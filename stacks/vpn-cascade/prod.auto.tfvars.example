@@ -1,0 +1,34 @@
+# Copy to prod.auto.tfvars (gitignored) and fill in real values.
+# Nothing in this file may be committed: it contains live addresses.
+
+# --- dns -------------------------------------------------------------------
+dns_zone_name = "example.com"
+vpn_hostname  = "vpn.example.com"
+dns_target    = "relay"
+
+# --- gcp origin ------------------------------------------------------------
+gcp_project_id   = "my-vpn-project"
+gcp_region       = "us-central1"
+gcp_zone         = "us-central1-a"
+gcp_network_tier = "STANDARD"
+
+origin_ports = ["443"]
+
+# First apply: leave open — the relay address is not known yet.
+# Second apply: narrow to the relay /32, e.g. ["203.0.113.10/32"].
+# See docs/cutover.md.
+origin_allowed_cidrs = ["0.0.0.0/0"]
+origin_ssh_cidrs     = ["203.0.113.0/24"]
+
+# --- selectel relay --------------------------------------------------------
+selectel_region              = "ru-7"
+selectel_az                  = "ru-7a"
+selectel_volume_type         = "universal.ru-7a"
+selectel_network_id          = "00000000-0000-0000-0000-000000000000"
+selectel_external_network_id = "00000000-0000-0000-0000-000000000000"
+
+relay_ssh_cidrs = ["203.0.113.0/24"]
+
+# --- shared ----------------------------------------------------------------
+ssh_user       = "serge"
+ssh_public_key = "ssh-ed25519 AAAA... comment"
