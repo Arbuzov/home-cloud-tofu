@@ -16,7 +16,9 @@ crash.*.log
 !*.auto.tfvars.example
 
 # --- Backend config with the real bucket name -----------------------------
-backend.hcl
+# Per-target variants (backend.localstack.hcl, backend.localfile.hcl, ...)
+# carry the same live identifiers, so match the whole family.
+backend*.hcl
 !backend.hcl.example
 
 # --- Credentials ----------------------------------------------------------
@@ -29,9 +31,16 @@ backend.hcl
 clouds.yaml
 
 # --- Plan artefacts -------------------------------------------------------
-*.tfplan
-*.tfplan.json
-plan.out
+# A saved plan embeds every input variable in cleartext. `sensitive = true`
+# does not redact it: `tofu show -json` prints the value verbatim, and the
+# binary plan is just a zip holding the same thing. Scoped to stacks/, the only
+# place tofu is ever run from, so prose like docs/plan.md stays trackable.
+stacks/*/plan
+stacks/*/plan.*
+stacks/*/tfplan
+stacks/*/tfplan.*
+stacks/*/*.tfplan
+stacks/*/*.tfplan.*
 
 # --- Editors / OS ---------------------------------------------------------
 .idea/
