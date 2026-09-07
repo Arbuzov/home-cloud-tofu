@@ -4,6 +4,26 @@ variable "aws_region" {
   default     = "us-east-2"
 }
 
+variable "aws_access_key_id" {
+  description = "Static AWS access key. Leave unset to fall back to AWS_PROFILE / AWS_ACCESS_KEY_ID from the environment."
+  type        = string
+  default     = null
+  sensitive   = true
+}
+
+variable "aws_secret_access_key" {
+  description = "Static AWS secret key, paired with aws_access_key_id."
+  type        = string
+  default     = null
+  sensitive   = true
+}
+
+variable "aws_endpoint_url" {
+  description = "Override endpoint for STS/Route53 (e.g. a local LocalStack instance). Leave unset to hit real AWS."
+  type        = string
+  default     = null
+}
+
 variable "zones" {
   description = <<-EOT
     Hosted zones to manage, keyed by a short handle used elsewhere in the repo.

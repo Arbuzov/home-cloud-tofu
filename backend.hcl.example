@@ -2,5 +2,44 @@
 #
 #   tofu init -backend-config=../../backend.hcl
 #
-# The bucket name is kept out of git along with every other live identifier.
+# Every key here overrides the matching one in a stack's backend "s3" block, so
+# this file — not the code — carries the live identifiers and any local
+# deviation. The whole backend*.hcl family is gitignored; only this .example is
+# tracked, along with every other live value the repository keeps out of git.
+
 bucket = "my-tofu-state-bucket"
+
+# --- Credentials ----------------------------------------------------------
+# The backend is configured before variables exist, so it never sees
+# creds.tfvars: -var-file does not reach it. Give it keys one of three ways —
+# here, in the environment (AWS_ACCESS_KEY_ID / AWS_SECRET_ACCESS_KEY), or by
+# naming a profile from ~/.aws/credentials. With none of them it walks the SDK
+# chain down to EC2 IMDS and fails with "No valid credential sources found".
+#
+# access_key = "your-access-key-id"
+# secret_key = "your-secret-access-key"
+# profile    = "home-cloud"
+
+# --- Pointing the state at a local S3 rather than real AWS ------------------
+# A LocalStack or MinIO endpoint belongs here and never in backend.tf: the host
+# is a live identifier. The skips below turn off probes such an implementation
+# does not serve. They do NOT remove the need for credentials above — every S3
+# request is still SigV4-signed, and LocalStack accepts any pair (by convention
+# "test"/"test") as long as one exists.
+#
+# endpoints = {
+#   s3 = "http://localhost:4566"
+# }
+#
+# skip_credentials_validation = true
+# skip_region_validation      = true
+# skip_metadata_api_check     = true
+# skip_requesting_account_id  = true
+
+# --- Do NOT uncomment unless an upload actually fails ----------------------
+# encrypt = true comes from backend.tf and is the right setting for real AWS
+# and for LocalStack alike — LocalStack accepts SSE-S3. The line below exists
+# only for an S3 implementation that rejects encryption outright. Uncommenting
+# it against a real bucket silently stores the state unencrypted.
+#
+# encrypt = false

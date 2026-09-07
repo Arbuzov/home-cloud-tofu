@@ -1,0 +1,28 @@
+# Shared AWS credentials for every stack, kept in one file instead of the
+# environment. Copy to creds.tfvars (gitignored via *.tfvars) and fill in real
+# values, then point each stack at it:
+#
+#   tofu plan -var-file=../../creds.tfvars
+#
+# Leave this file absent (or the variables unset) to keep using AWS_PROFILE /
+# AWS_ACCESS_KEY_ID from the environment instead — every stack falls back to
+# that automatically.
+#
+# These reach the *providers* only. The S3 backend is configured at init time,
+# never sees tofu variables, and keeps its own credential chain — give it keys
+# through backend.hcl or the environment. See backend.hcl.example.
+#
+# Trade-off of keeping keys in a var-file rather than the environment: a saved
+# plan embeds them in cleartext, and `sensitive = true` does not redact that.
+# .gitignore covers the plan names this repo produces — do not hand a plan file
+# to anyone regardless.
+
+aws_access_key_id     = "your-access-key-id"
+aws_secret_access_key = "your-secret-access-key"
+
+# Real AWS needs nothing below this line. Uncomment only to point STS and
+# Route 53 at a local AWS implementation, mirroring the endpoints override in
+# backend.hcl — against LocalStack the pair above is not checked, any value
+# works. Left commented out, the providers talk to real AWS.
+#
+# aws_endpoint_url = "http://localhost:4566"
