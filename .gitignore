@@ -42,6 +42,16 @@ stacks/*/tfplan.*
 stacks/*/*.tfplan
 stacks/*/*.tfplan.*
 
+# --- Local backend override -----------------------------------------------
+# OpenTofu merges override files over the main configuration, which is the only
+# way to change a backend's TYPE without editing tracked code (the type is the
+# block label, not an argument, so -backend-config cannot supply it). Anything
+# that swaps the backend is a local choice and never belongs in git.
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+
 # --- Editors / OS ---------------------------------------------------------
 .idea/
 .vscode/

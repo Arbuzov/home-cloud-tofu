@@ -36,6 +36,23 @@ bucket = "my-tofu-state-bucket"
 # skip_metadata_api_check     = true
 # skip_requesting_account_id  = true
 
+# --- Switching the backend TYPE, not just its arguments --------------------
+# Nothing in this file can do that: the type is the block label in backend.tf,
+# and -backend-config only supplies arguments (`backend = "local"` here fails
+# with "Unsupported argument"). Use an override file instead — gitignored, and
+# merged over the main configuration by OpenTofu:
+#
+#   # stacks/<name>/backend_override.tf
+#   terraform {
+#     backend "local" {
+#       path = "local.tfstate"
+#     }
+#   }
+#
+# Then plain `tofu init` reports: Successfully configured the backend "local".
+# Useful for a throwaway plan with no S3 at all. Remember it shadows the S3
+# backend entirely, so that stack's real state is not being read or written.
+
 # --- Do NOT uncomment unless an upload actually fails ----------------------
 # encrypt = true comes from backend.tf and is the right setting for real AWS
 # and for LocalStack alike — LocalStack accepts SSE-S3. The line below exists

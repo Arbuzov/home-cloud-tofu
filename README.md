@@ -97,6 +97,11 @@ belongs in the gitignored config:
 Both files ship as `*.example` with the switches commented out and
 `http://localhost:4566` as the placeholder.
 
+To drop S3 altogether for a throwaway plan, add a gitignored
+`stacks/<name>/backend_override.tf` declaring `backend "local"` — the backend
+*type* is the block label, so `-backend-config` cannot change it, but an
+override file can. See `backend.hcl.example`.
+
 ## Adding a new project
 
 1. `mkdir stacks/<name>`
