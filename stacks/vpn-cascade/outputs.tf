@@ -13,6 +13,7 @@ output "relay_ip" {
 output "vpn_fqdn" {
   description = "Public name clients use."
   value       = module.vpn_record.fqdn
+  sensitive   = true
 }
 
 output "active_hop" {

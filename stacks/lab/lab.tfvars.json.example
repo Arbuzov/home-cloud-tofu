@@ -1,0 +1,8 @@
+{
+  "localstack_ip": "127.0.0.1",
+  "zone_label": "tofu-lab",
+  "records": {
+    "vpn": { "target": "relay", "ttl": 60 },
+    "web": { "target": "origin", "ttl": 300 }
+  }
+}

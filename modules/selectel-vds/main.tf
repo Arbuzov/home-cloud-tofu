@@ -16,10 +16,7 @@ resource "openstack_networking_secgroup_v2" "this" {
 }
 
 resource "openstack_networking_secgroup_rule_v2" "ingress" {
-  for_each = {
-    for r in var.ingress_rules :
-    "${r.protocol}-${r.port_min}-${r.port_max}-${replace(r.cidr, "/[./]/", "_")}" => r
-  }
+  for_each = var.ingress_rules
 
   direction         = "ingress"
   ethertype         = "IPv4"
@@ -83,6 +80,7 @@ resource "openstack_networking_floatingip_v2" "this" {
 
 data "openstack_networking_network_v2" "external" {
   network_id = var.external_network_id
+  name       = var.external_network_name
 }
 
 # openstack_compute_floatingip_associate_v2 was removed in provider v3 —

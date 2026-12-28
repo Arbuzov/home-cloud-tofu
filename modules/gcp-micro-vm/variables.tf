@@ -3,8 +3,14 @@ variable "name" {
   type        = string
 }
 
+variable "address_name" {
+  description = "Optional name of a reserved address. Defaults to the instance name with an -ip suffix."
+  type        = string
+  default     = null
+}
+
 variable "zone" {
-  description = "GCP zone. Keep the instance in us-west1, us-central1 or us-east1 to stay inside the Always Free tier."
+  description = "GCP zone of the instance."
   type        = string
   default     = "us-central1-a"
 }
@@ -16,7 +22,7 @@ variable "region" {
 }
 
 variable "machine_type" {
-  description = "e2-micro is the Always Free shape. Anything larger is billed."
+  description = "Compute Engine machine type."
   type        = string
   default     = "e2-micro"
 }
@@ -28,24 +34,19 @@ variable "image" {
 }
 
 variable "boot_disk_size_gb" {
-  description = "Boot disk size. 30 GB of pd-standard is the Always Free allowance."
+  description = "Boot disk size in GB."
   type        = number
   default     = 30
 }
 
 variable "boot_disk_type" {
-  description = "Disk type. pd-standard is the free one; pd-balanced is billed."
+  description = "Boot disk type."
   type        = string
   default     = "pd-standard"
 }
 
 variable "network_tier" {
-  description = <<-EOT
-    STANDARD or PREMIUM. STANDARD is the important one for this lab: it comes
-    with a far larger free egress allowance, which is what a VPN box actually
-    consumes. It cannot be changed in place — switching tiers replaces the
-    static address, which means a DNS cutover.
-  EOT
+  description = "Network tier for the reserved IP and VM. Review address replacement and DNS before changing tiers."
   type        = string
   default     = "STANDARD"
 

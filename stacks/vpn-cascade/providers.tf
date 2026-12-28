@@ -22,12 +22,12 @@ provider "aws" {
 
 provider "google" {
   project = var.gcp_project_id
-  region  = var.gcp_region
-  zone    = var.gcp_zone
+  region  = local.gcp_region
+  zone    = local.gcp_zone
 }
 
 # Authentication comes from OS_* environment variables (clouds.yaml is
 # gitignored). Selectel issues these for a service user scoped to one project.
 provider "openstack" {
-  region = var.selectel_region
+  region = local.selectel_region
 }

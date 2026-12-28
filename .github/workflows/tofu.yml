@@ -15,7 +15,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        stack: [dns, vpn-cascade]
+        stack: [aws, gcp, selectel, vpn-cascade, lab, inventory]
 
     steps:
       - uses: actions/checkout@v4
@@ -36,6 +36,10 @@ jobs:
       - name: validate
         working-directory: stacks/${{ matrix.stack }}
         run: tofu validate
+
+      - name: test with mock providers
+        working-directory: stacks/${{ matrix.stack }}
+        run: tofu test
 
   scan:
     runs-on: ubuntu-latest

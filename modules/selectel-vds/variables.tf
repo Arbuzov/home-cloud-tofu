@@ -41,6 +41,12 @@ variable "external_network_id" {
   type        = string
 }
 
+variable "external_network_name" {
+  description = "Optional additional name filter for the floating IP network."
+  type        = string
+  default     = null
+}
+
 variable "ssh_public_key" {
   description = "Contents of the SSH public key, in authorized_keys format."
   type        = string
@@ -48,11 +54,10 @@ variable "ssh_public_key" {
 
 variable "ingress_rules" {
   description = <<-EOT
-    Security-group rules. Deliberately explicit and narrow: this box is a relay
-    with a public address, and an open forwarder is an open proxy. SSH should
-    be restricted to known source ranges, which is why they are a variable.
+    Security-group rules keyed by non-sensitive handles. Keep source CIDRs
+    in the values so they never become part of a resource address.
   EOT
-  type = list(object({
+  type = map(object({
     protocol    = string
     port_min    = number
     port_max    = number

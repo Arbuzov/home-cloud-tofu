@@ -5,7 +5,7 @@
 # own credentials and any endpoint override are supplied at init time through a
 # gitignored backend config file, so no live identifier reaches git:
 #
-#   tofu init -backend-config=../../backend.hcl
+#   tofu init -backend-config=../../.local/credentials/backend.hcl
 #
 # The keys that file supplies — bucket, credentials, endpoints and the skip_*
 # switches — take precedence over anything set below, so pointing the state at a

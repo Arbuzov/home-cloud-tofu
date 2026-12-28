@@ -25,16 +25,19 @@ variable "aws_endpoint_url" {
   description = "Override endpoint for STS/Route53 (e.g. a local LocalStack instance). Leave unset to hit real AWS."
   type        = string
   default     = null
+  sensitive   = true
 }
 
 variable "dns_zone_name" {
   description = "Name of the hosted zone that holds the VPN records, e.g. example.com."
   type        = string
+  sensitive   = true
 }
 
 variable "vpn_hostname" {
   description = "FQDN clients connect to. Pointing this at the relay rather than the origin is what makes a cutover a DNS change."
   type        = string
+  sensitive   = true
 }
 
 variable "dns_ttl" {
@@ -45,8 +48,8 @@ variable "dns_ttl" {
 
 variable "dns_target" {
   description = <<-EOT
-    Which hop the public name resolves to: "relay" or "origin". Flipping this
-    variable is the whole failover procedure.
+    Which hop the public name resolves to, "relay" or "origin".
+    Adjust origin_allowed_cidrs together with this setting (docs/cutover.md).
   EOT
   type        = string
   default     = "relay"
@@ -62,34 +65,52 @@ variable "dns_target" {
 # ---------------------------------------------------------------------------
 
 variable "gcp_project_id" {
-  type = string
+  type      = string
+  sensitive = true
 }
 
 variable "gcp_region" {
   type    = string
-  default = "us-central1"
+  default = null
 }
 
 variable "gcp_zone" {
   type    = string
-  default = "us-central1-a"
+  default = null
 }
 
 variable "gcp_network_tier" {
-  description = "STANDARD keeps egress inside the free allowance. Changing it replaces the address."
+  description = "Override the GCP profile only for a planned address replacement."
   type        = string
-  default     = "STANDARD"
+  default     = null
 }
 
 variable "origin_name" {
-  type    = string
-  default = "vpn-gw"
+  description = "Existing instance name from the private inventory."
+  type        = string
+  sensitive   = true
+}
+
+variable "origin_address_name" {
+  description = "Name of the existing reserved IP resource when it differs from the VM-based default."
+  type        = string
+  default     = null
+  sensitive   = true
 }
 
 variable "origin_ports" {
   description = "TCP ports the origin listens on. The real ports live in the gitignored tfvars file."
   type        = list(string)
-  default     = ["443"]
+  sensitive   = true
+
+  validation {
+    condition = (
+      length(var.origin_ports) > 0 &&
+      length(var.origin_ports) == length(distinct(var.origin_ports)) &&
+      alltrue([for p in var.origin_ports : try(can(regex("^[1-9][0-9]{0,4}$", p)) && tonumber(p) <= 65535, false)])
+    )
+    error_message = "Use unique TCP ports between 1 and 65535."
+  }
 }
 
 variable "origin_allowed_cidrs" {
@@ -114,12 +135,12 @@ variable "origin_ssh_cidrs" {
 
 variable "selectel_region" {
   type    = string
-  default = "ru-7"
+  default = null
 }
 
 variable "selectel_az" {
   type    = string
-  default = "ru-7a"
+  default = null
 }
 
 variable "selectel_network_id" {
@@ -132,14 +153,34 @@ variable "selectel_external_network_id" {
   sensitive = true
 }
 
+variable "selectel_external_network_name" {
+  description = "If set, require the external network to match both its ID and this pool name."
+  type        = string
+  default     = null
+  sensitive   = true
+}
+
 variable "selectel_volume_type" {
   type    = string
-  default = "universal.ru-7a"
+  default = null
 }
 
 variable "relay_name" {
-  type    = string
-  default = "vpn-relay"
+  type      = string
+  default   = "vpn-relay"
+  sensitive = true
+}
+
+variable "relay_client_cidr" {
+  description = "IPv4 range allowed to connect to the relay's proxy ports."
+  type        = string
+  sensitive   = true
+  nullable    = false
+
+  validation {
+    condition     = can(cidrnetmask(var.relay_client_cidr))
+    error_message = "Use an IPv4 network in CIDR notation for the relay."
+  }
 }
 
 variable "relay_ssh_cidrs" {
@@ -155,9 +196,11 @@ variable "relay_ssh_cidrs" {
 variable "ssh_public_key" {
   description = "Public key installed on both hops."
   type        = string
+  sensitive   = true
 }
 
 variable "ssh_user" {
   description = "Login on the GCP origin."
   type        = string
+  sensitive   = true
 }

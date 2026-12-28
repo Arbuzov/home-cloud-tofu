@@ -1,7 +1,7 @@
 variable "aws_region" {
   description = "Region for the AWS provider. Route 53 is global, but the provider still needs one."
   type        = string
-  default     = "us-east-2"
+  default     = "us-east-1"
 }
 
 variable "aws_access_key_id" {
@@ -22,11 +22,12 @@ variable "aws_endpoint_url" {
   description = "Override endpoint for STS/Route53 (e.g. a local LocalStack instance). Leave unset to hit real AWS."
   type        = string
   default     = null
+  sensitive   = true
 }
 
 variable "zones" {
   description = <<-EOT
-    Hosted zones to manage, keyed by a short handle used elsewhere in the repo.
+    Optional replacement for the public zone map. Keys are state addresses.
     Zones that already exist in the account are imported rather than recreated —
     recreating a zone changes its name servers and breaks delegation.
   EOT
@@ -34,5 +35,5 @@ variable "zones" {
     name    = string
     comment = optional(string, "Managed by home-cloud-tofu")
   }))
-  default = {}
+  default = null
 }

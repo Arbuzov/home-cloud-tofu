@@ -1,0 +1,142 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="802" viewBox="0 0 1200 802" role="img" aria-labelledby="title description">
+  <title id="title">Cloud infrastructure</title>
+  <desc id="description">The default VPN route runs through a proposed Selectel relay to a Google Cloud origin, then to the internet. Direct access to the origin requires a DNS and firewall change. AWS Route 53 serves three domains. Two storage buckets are in a separate Google Cloud project. LocalStack and provider mocks run separately from the cloud resources.</desc>
+  <defs>
+    <pattern id="grid" width="22" height="22" patternUnits="userSpaceOnUse">
+      <circle cx="1" cy="1" r="1.2" fill="#2b4157"/>
+    </pattern>
+    <style>
+      text { font-family: Arial, Helvetica, sans-serif; fill: #f4f8ff }
+      .title { font-size: 38px; font-weight: 700; letter-spacing: -1px }
+      .heading { font-size: 26px; font-weight: 700 }
+      .name { font-size: 23px; font-weight: 700 }
+      .body { font-size: 20px; fill: #c7d6e7 }
+      .small { font-size: 18px; fill: #c7d6e7 }
+      .label { font-size: 16px; font-weight: 700; letter-spacing: 1.6px }
+      .mono { font-family: Consolas, "Liberation Mono", monospace; font-size: 19px; fill: #dfeaf7 }
+      .card { fill: #122338; stroke: #314961; stroke-width: 1.6 }
+      .edge { fill: none; stroke-linejoin: round; stroke-linecap: round; stroke-width: 3.5 }
+      .icon { fill: none; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round }
+      .teal { fill: #63e5ce }
+      .blue { fill: #8ec3ff }
+      .amber { fill: #ffcb77 }
+      .purple { fill: #cdb1ff }
+    </style>
+  </defs>
+
+  <rect width="1200" height="802" rx="24" fill="#091421"/>
+  <text x="40" y="64" class="title">Cloud infrastructure</text>
+  <g class="icon" stroke="#63e5ce" transform="translate(946 33)">
+    <path d="M5 8v16m0-7h10a8 8 0 0 0 8-8V8"/>
+    <circle cx="5" cy="4" r="4"/><circle cx="23" cy="4" r="4"/><circle cx="5" cy="28" r="4"/>
+  </g>
+  <text x="1160" y="55" class="mono" text-anchor="end">home-cloud-tofu</text>
+
+  <g aria-label="VPN cascade">
+    <rect x="40" y="98" width="1120" height="336" rx="18" fill="#0e1d2e" stroke="#30475e" stroke-width="1.6"/>
+    <rect x="42" y="160" width="1116" height="271" rx="16" fill="url(#grid)"/>
+    <text x="70" y="143" class="heading">VPN cascade</text>
+    <path class="edge" d="M745 136h42" stroke="#63e5ce"/>
+    <text x="801" y="142" class="small">Default route</text>
+    <path class="edge" d="M943 136h42" stroke="#cdb1ff" stroke-dasharray="7 7"/>
+    <text x="999" y="142" class="small">Direct fallback</text>
+
+    <g class="edge" stroke="#63e5ce">
+      <path d="M179 251h88m-11-9 11 9-11 9"/>
+      <path d="M553 251h94m-11-9 11 9-11 9"/>
+      <path d="M933 251h87m-11-9 11 9-11 9"/>
+    </g>
+    <path class="edge" d="M220 251v109q0 18 18 18h536q18 0 18-18v-23" stroke="#cdb1ff" stroke-dasharray="8 8"/>
+    <path class="edge" d="M783 348l9-11 9 11" stroke="#cdb1ff"/>
+    <circle cx="220" cy="251" r="5.5" fill="#cdb1ff" stroke="#0e1d2e" stroke-width="2"/>
+    <rect x="308" y="359" width="396" height="38" rx="10" fill="#17243c"/>
+    <text x="506" y="385" text-anchor="middle" class="small purple">Change DNS and the origin firewall</text>
+
+    <g transform="translate(131 251)">
+      <circle r="46" fill="#153446" stroke="#37716f" stroke-width="2"/>
+      <g class="icon" stroke="#94f5e4">
+        <rect x="-21" y="-17" width="42" height="28" rx="3"/>
+        <path d="M-21 11l-6 7h54l-6-7M-7 0l5 4 10-11"/>
+      </g>
+      <text text-anchor="middle" y="83" class="name">Clients</text>
+    </g>
+
+    <g transform="translate(270 179)">
+      <rect width="282" height="145" rx="14" fill="#162939" stroke="#50887e" stroke-width="2"/>
+      <g class="icon" stroke="#63e5ce" transform="translate(21 21)">
+        <rect width="38" height="15" rx="3"/><rect y="22" width="38" height="15" rx="3"/>
+        <path d="M8 7.5h3m8 0h10M8 29.5h3m8 0h10"/>
+      </g>
+      <text x="76" y="29" class="label teal">RELAY</text>
+      <text x="76" y="57" class="name">Selectel</text>
+      <text x="21" y="95" class="body">ru-7a · 10 GB volume</text>
+      <text x="21" y="124" class="small amber">Proposed configuration</text>
+    </g>
+
+    <g transform="translate(650 179)">
+      <rect width="282" height="145" rx="14" fill="#152b45" stroke="#527da7" stroke-width="2"/>
+      <g class="icon" stroke="#8ec3ff" transform="translate(21 21)">
+        <rect x="4" y="4" width="30" height="30" rx="4"/>
+        <rect x="13" y="13" width="12" height="12" rx="1"/>
+        <path d="M12 0v4m14-4v4M12 34v4m14-4v4M0 12h4m-4 14h4m30-14h4m-4 14h4"/>
+      </g>
+      <text x="76" y="29" class="label blue">ORIGIN</text>
+      <text x="76" y="57" class="name">Google Cloud</text>
+      <text x="21" y="95" class="body">us-central1-a · e2-micro</text>
+      <text x="21" y="124" class="small">Debian 12 · 30 GB disk</text>
+    </g>
+
+    <g transform="translate(1069 251)">
+      <circle r="46" fill="#153446" stroke="#37716f" stroke-width="2"/>
+      <g class="icon" stroke="#94f5e4">
+        <circle r="23"/><ellipse rx="10" ry="23"/><path d="M-22 0h44M-19-12h38M-19 12h38"/>
+      </g>
+      <text text-anchor="middle" y="83" class="name">Internet</text>
+    </g>
+  </g>
+
+  <g aria-label="DNS and mail">
+    <rect x="40" y="458" width="677" height="177" rx="17" class="card"/>
+    <g class="icon" stroke="#ffcb77" transform="translate(70 483)">
+      <rect x="13" width="14" height="11" rx="2"/>
+      <path d="M20 11v8M6 27v-8h28v8"/>
+      <rect y="27" width="12" height="10" rx="2"/><rect x="28" y="27" width="12" height="10" rx="2"/>
+    </g>
+    <text x="128" y="511" class="heading">AWS Route 53</text>
+    <text x="686" y="509" class="label amber" text-anchor="end">PUBLIC DNS</text>
+    <text x="70" y="557" class="mono">whitediver.com</text>
+    <text x="293" y="557" class="mono">arbuzov.info</text>
+    <text x="496" y="557" class="mono">arbuzova.info</text>
+    <path d="M70 577h616" stroke="#334e66"/>
+    <text x="70" y="612" class="body"><tspan class="amber" font-weight="bold">VPN A record</tspan><tspan dx="16">Relay or origin</tspan></text>
+    <text x="390" y="612" class="body"><tspan class="amber" font-weight="bold">MX</tspan><tspan dx="16">Google mail</tspan></text>
+  </g>
+
+  <g aria-label="Separate storage project">
+    <rect x="741" y="458" width="419" height="177" rx="17" class="card"/>
+    <g class="icon" stroke="#8ec3ff" transform="translate(790 502)">
+      <ellipse cy="-12" rx="18" ry="7"/>
+      <path d="M-18-12v24a18 7 0 0 0 36 0v-24M-18 0a18 7 0 0 0 36 0"/>
+    </g>
+    <text x="830" y="511" class="heading">Google Cloud Storage</text>
+    <text x="771" y="557" class="body">2 buckets · Standard · US</text>
+    <path d="M771 577h359" stroke="#334e66"/>
+    <text x="771" y="612" class="body">Separate Google Cloud project</text>
+  </g>
+
+  <g aria-label="Local testing environment">
+    <rect x="40" y="659" width="1120" height="103" rx="16" fill="#101d2c" stroke="#516a81" stroke-width="1.7" stroke-dasharray="7 6"/>
+    <g class="icon" stroke="#63e5ce" transform="translate(69 692)">
+      <rect width="43" height="35" rx="5"/>
+      <path d="M9 10l7 7-7 7m13 0h11"/>
+    </g>
+    <text x="129" y="719" class="heading">Local lab</text>
+    <path d="M277 684v53M575 684v53M944 684v53" stroke="#344c65" stroke-width="1.5"/>
+    <text x="306" y="704" class="name">LocalStack</text>
+    <text x="306" y="734" class="small">Route 53 under .test</text>
+    <text x="604" y="704" class="name">Provider mocks</text>
+    <text x="604" y="734" class="small">AWS · Google Cloud · OpenStack</text>
+    <text x="973" y="704" class="name">State</text>
+    <text x="973" y="734" class="small">Local files</text>
+  </g>
+</svg>

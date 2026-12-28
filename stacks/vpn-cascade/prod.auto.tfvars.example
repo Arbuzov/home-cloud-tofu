@@ -1,5 +1,5 @@
-# Copy to prod.auto.tfvars (gitignored) and fill in real values.
-# Nothing in this file may be committed: it contains live addresses.
+# Copy to .local/variables/vpn-cascade.tfvars. Supply explicitly with -var-file.
+# Keep site-specific inputs and access settings outside the working stack.
 
 # --- dns -------------------------------------------------------------------
 dns_zone_name = "example.com"
@@ -7,28 +7,23 @@ vpn_hostname  = "vpn.example.com"
 dns_target    = "relay"
 
 # --- gcp origin ------------------------------------------------------------
-gcp_project_id   = "my-vpn-project"
-gcp_region       = "us-central1"
-gcp_zone         = "us-central1-a"
-gcp_network_tier = "STANDARD"
+gcp_project_id      = "example-project"
+origin_name         = "example-origin"
+origin_address_name = "example-reserved-address"
 
-origin_ports = ["443"]
+origin_ports = ["10443"]
 
-# First apply: leave open — the relay address is not known yet.
-# Second apply: narrow to the relay /32, e.g. ["203.0.113.10/32"].
-# See docs/cutover.md.
-origin_allowed_cidrs = ["0.0.0.0/0"]
+# Replace the example with the relay's actual /32 in the private copy.
+origin_allowed_cidrs = ["203.0.113.10/32"]
 origin_ssh_cidrs     = ["203.0.113.0/24"]
 
 # --- selectel relay --------------------------------------------------------
-selectel_region              = "ru-7"
-selectel_az                  = "ru-7a"
-selectel_volume_type         = "universal.ru-7a"
 selectel_network_id          = "00000000-0000-0000-0000-000000000000"
 selectel_external_network_id = "00000000-0000-0000-0000-000000000000"
 
-relay_ssh_cidrs = ["203.0.113.0/24"]
+relay_client_cidr = "192.0.2.0/24"
+relay_ssh_cidrs   = ["203.0.113.0/24"]
 
 # --- shared ----------------------------------------------------------------
-ssh_user       = "serge"
+ssh_user       = "example"
 ssh_public_key = "ssh-ed25519 AAAA... comment"

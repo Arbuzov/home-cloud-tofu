@@ -1,14 +1,12 @@
-# A single always-free-shaped GCP VM with a reserved external address.
+# A single GCP VM with a reserved external address.
 #
 # Deliberately does NOT install anything: OS-level configuration belongs to the
 # Ansible repository. This module owns the rented hardware and the packet
 # filter, nothing above that line.
 
-# A reserved regional address, so the IP survives a stop/start and a DNS record
-# can safely point at it. Note that an in-use external IPv4 is billed even on
-# the free tier — this is the one line item that is not covered by Always Free.
+# The address can have a different name from the instance it serves.
 resource "google_compute_address" "this" {
-  name         = "${var.name}-ip"
+  name         = coalesce(var.address_name, "${var.name}-ip")
   region       = var.region
   address_type = "EXTERNAL"
   network_tier = var.network_tier

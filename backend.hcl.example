@@ -1,13 +1,11 @@
-# Copy to backend.hcl (gitignored) and pass it at init time:
+# Copy to .local/credentials/backend.hcl and pass it at init time:
 #
-#   tofu init -backend-config=../../backend.hcl
+#   tofu init -backend-config=../../.local/credentials/backend.hcl
 #
-# Every key here overrides the matching one in a stack's backend "s3" block, so
-# this file — not the code — carries the live identifiers and any local
-# deviation. The whole backend*.hcl family is gitignored; only this .example is
-# tracked, along with every other live value the repository keeps out of git.
+# Keep bucket names, endpoints and credentials in the ignored local copy.
+# Replace this placeholder before configuring a backend.
 
-bucket = "my-tofu-state-bucket"
+bucket = "<private-bucket-name>"
 
 # --- Credentials ----------------------------------------------------------
 # The backend is configured before variables exist, so it never sees

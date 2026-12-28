@@ -1,24 +1,29 @@
 # --- OpenTofu / Terraform state -------------------------------------------
-*.tfstate
-*.tfstate.*
+/.local/
+*.tfstate*
+.terraform.tfstate.lock.info
+terraform.tfstate.d/
 .terraform/
 .terraform.lock.hcl.bak
 crash.log
 crash.*.log
+*.log
 
 # --- Variable files with real values --------------------------------------
-# Only *.example files are tracked. Real IPs, project IDs and account
-# numbers never enter this repository.
+# Public DNS and compute settings live in HCL. Keep variable files private.
 *.tfvars
 *.auto.tfvars
 *.tfvars.json
+*.tfvars.*
 !*.tfvars.example
 !*.auto.tfvars.example
+!*.tfvars.json.example
 
 # --- Backend config with the real bucket name -----------------------------
 # Per-target variants (backend.localstack.hcl, backend.localfile.hcl, ...)
 # carry the same live identifiers, so match the whole family.
 backend*.hcl
+backend*.hcl.*
 !backend.hcl.example
 
 # --- Credentials ----------------------------------------------------------
@@ -27,20 +32,42 @@ backend*.hcl
 *-key.json
 *.pem
 *.ppk
+*.key
+*.p12
+*.pfx
 .env
+.env.*
+!.env.example
 clouds.yaml
+clouds.yml
+application_default_credentials.json
+credentials.json
+credentials.csv
+*-observed.json
+*-console.json
+*.kubeconfig
+id_rsa
+id_ed25519
+*.pub
+*.p8
+*.ovpn
+*.kdbx
+*service-account*.json
+*.tfbackend
 
 # --- Plan artefacts -------------------------------------------------------
 # A saved plan embeds every input variable in cleartext. `sensitive = true`
 # does not redact it: `tofu show -json` prints the value verbatim, and the
-# binary plan is just a zip holding the same thing. Scoped to stacks/, the only
-# place tofu is ever run from, so prose like docs/plan.md stays trackable.
-stacks/*/plan
-stacks/*/plan.*
-stacks/*/tfplan
-stacks/*/tfplan.*
-stacks/*/*.tfplan
-stacks/*/*.tfplan.*
+# binary plan is just a zip holding the same thing.
+plan
+/plan.*
+stacks/**/plan.*
+tfplan
+tfplan.*
+*.tfplan
+*.tfplan.*
+*.plan
+*.plan.*
 
 # --- Local backend override -----------------------------------------------
 # OpenTofu merges override files over the main configuration, which is the only
@@ -51,6 +78,10 @@ override.tf
 override.tf.json
 *_override.tf
 *_override.tf.json
+override.tofu
+override.tofu.json
+*_override.tofu
+*_override.tofu.json
 
 # --- Editors / OS ---------------------------------------------------------
 .idea/
