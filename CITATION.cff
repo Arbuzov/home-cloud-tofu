@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as shown below."
+title: "home-cloud-tofu"
+authors:
+  - family-names: "Arbuzov"
+    given-names: "Sergey"
+repository-code: "https://github.com/Arbuzov/home-cloud-tofu"
+url: "https://github.com/Arbuzov/home-cloud-tofu"
+license: "MIT"
